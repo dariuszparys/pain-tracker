@@ -5,11 +5,12 @@ import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import "./globals.css"
+import { SWRegister } from "./sw-register"
 
 export const metadata: Metadata = {
-  title: "v0 App",
-  description: "Created with v0",
-  generator: "v0.app",
+  title: "Pain Tracker",
+  description: "Simple, privacy-friendly pain tracking with local-only storage.",
+  generator: "Pain Tracker",
 }
 
 export default function RootLayout({
@@ -34,6 +35,7 @@ export default function RootLayout({
       </head>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
+        <SWRegister />
         <Analytics />
       </body>
     </html>

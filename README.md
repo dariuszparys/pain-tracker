@@ -71,6 +71,29 @@ Prioritize critical UI and utility paths (forms, charts, toasts).
 - No environment variables required
 - Images are unoptimized in `next.config.mjs` (simple static usage)
 
+## Mobile App (PWA) Installation
+- Requirements: serve over HTTPS (or `http://localhost:3000` while developing), use Safari on iOS or Chrome on Android.
+- Data: entries are stored locally on the device and do not sync.
+
+- iPhone/iPad (Safari):
+  - Open the app URL in Safari.
+  - Tap Share, then Add to Home Screen.
+  - Launch from the new Home Screen icon for a full-screen experience.
+
+- Android (Chrome):
+  - Open the app URL in Chrome.
+  - Tap the menu (⋮) and choose Install app (or Add to Home screen).
+  - Confirm to place the icon; launch from the app drawer or Home Screen.
+
+- Troubleshooting:
+  - If you don’t see Install/Add to Home Screen, refresh once and wait a few seconds.
+  - Ensure you’re on HTTPS (required by browsers for PWA install prompts).
+  - Clear any old shortcuts of the same site and try again.
+
+- Service worker
+  - Service worker registration is included by default via `app/sw-register.tsx`, which registers `public/sw.js` to enable install prompts and basic offline caching.
+  - Manifest is at `public/manifest.json`. Apple touch icon and manifest links are set in `app/layout.tsx`.
+  - After deploying over HTTPS, revisit the site; Chrome shows an Install option and iOS allows Add to Home Screen.
+
 ## Acknowledgements
 - shadcn/ui, Radix UI, Tailwind CSS, Recharts, lucide-react
-

@@ -8,27 +8,8 @@ import { Badge } from "@/components/ui/badge"
 import { Slider } from "@/components/ui/slider"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from "recharts"
 import { TrendingDown, TrendingUp, Activity, Download } from "lucide-react"
-
-interface PainEntry {
-  id: string
-  level: number
-  note: string
-  timestamp: Date
-}
-
-const getPainColor = (level: number) => {
-  if (level <= 3) return "text-green-600 bg-green-50"
-  if (level <= 6) return "text-yellow-600 bg-yellow-50"
-  return "text-red-600 bg-red-50"
-}
-
-const getPainDescription = (level: number) => {
-  if (level === 1) return "Pain-free"
-  if (level <= 3) return "Mild pain"
-  if (level <= 6) return "Moderate pain"
-  if (level <= 8) return "Severe pain"
-  return "Extreme pain"
-}
+import { AppHeader } from "@/components/app-header"
+import { PainEntry, getPainColor, getPainDescription } from "@/lib/pain"
 
 export default function PainTracker() {
   const [painLevel, setPainLevel] = useState([5])
@@ -111,16 +92,15 @@ export default function PainTracker() {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-md mx-auto px-4 py-6 space-y-6">
-        <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-foreground mb-2">Pain Tracker</h1>
-          <p className="text-sm text-muted-foreground">Track your recovery progress</p>
-          {showInstallButton && (
-            <Button onClick={handleInstallApp} variant="outline" size="sm" className="mt-3 bg-transparent">
+        <AppHeader />
+        {showInstallButton && (
+          <div className="flex justify-center">
+            <Button onClick={handleInstallApp} variant="outline" size="sm" className="bg-transparent">
               <Download className="h-4 w-4 mr-2" />
               Install App
             </Button>
-          )}
-        </div>
+          </div>
+        )}
 
         <Card>
           <CardHeader className="pb-4">
@@ -237,8 +217,11 @@ export default function PainTracker() {
 
         {entries.length > 0 && (
           <Card>
-            <CardHeader className="pb-4">
+            <CardHeader className="pb-4 flex items-center justify-between">
               <CardTitle className="text-lg">Recent Entries</CardTitle>
+              <Button asChild variant="link" className="h-auto p-0 text-sm">
+                <a href="/history">View all</a>
+              </Button>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
